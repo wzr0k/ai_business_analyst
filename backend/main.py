@@ -1,6 +1,7 @@
-Apply
 from fastapi import FastAPI
 from pydantic import BaseModel
+
+from backend.llm_client import analyze_review
 
 app = FastAPI(title="AI Business Analyst API", version="0.1.0")
 
@@ -17,9 +18,4 @@ def health() -> dict:
 
 @app.post("/analyze")
 def analyze(req: ReviewRequest) -> dict:
-    return {
-        "sentiment": "neutral",
-        "topics": [],
-        "summary": "LLM будет подключена на следующем этапе",
-        "model": req.model,
-    }
+    return analyze_review(req.text, model=req.model)
